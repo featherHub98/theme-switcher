@@ -1,24 +1,38 @@
-import logo from './logo.svg';
+import { ThemeProvider } from './contexts/ThemeContext';
+import Header from './components/Header';
+import Card from './components/Card';
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider>
+      <div className="app">
+        <Header />
+        <main className="main-content">
+          <div className="cards-grid">
+            <Card 
+              title="Welcome to Context!" 
+              content="This app now properly uses themes.js with dynamic CSS variables." 
+            />
+            <Card 
+              title="Theme Persistence" 
+              content="Your theme preference is saved and all colors come from themes.js." 
+              type="success"
+            />
+            <Card 
+              title="Multiple Themes" 
+              content="Switch between light, dark, blue, and green themes with proper color systems." 
+              type="warning"
+            />
+            <Card 
+              title="Real-time Updates" 
+              content="All components react to theme changes instantly using useContext." 
+              type="error"
+            />
+          </div>
+        </main>
+      </div>
+    </ThemeProvider>
   );
 }
 
